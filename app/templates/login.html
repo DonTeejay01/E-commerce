@@ -1,0 +1,26 @@
+{% extends "layouts/master.html" %}
+
+{% block contents %}
+    <!-- login page -->
+    {% load static %}
+
+    <form action="../login/" method="POST">
+        {% csrf_token %}
+        <div class="card mt-5" style="width: 18rem;">
+            <div class="card-body">
+                <div class="col-md-12">
+                    <label for="" class="form-label">Username/Email</label>
+                    <input type="text" name="email" class="form-control" required>
+                </div>
+                <div class="col-md-12">
+                    <label for="" class="form-label">Password</label>
+                    <input type="text" name="password" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-outline-info col-md-12 mt-4" > submit</button>
+            </div>
+        </div>
+        
+    </form>
+
+
+    {% endblock %} 

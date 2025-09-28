@@ -1,0 +1,16 @@
+ How to log in
+
+* i created the html bootstrap template
+* i declared the url in urls.py
+* i created the login-page function in the views.py
+* i created the login function in the formview.py
+* i created the loginmodel and called it in the formview.py 
+* i used request.session['surname'] = record.surname to track the particular session that is logged in
+* i used  request.session in the homepage view function
+     if request.session:
+        return render(request, "home.html", {"records": records })
+    else:
+        return render(request, "admin.html", {"records": records })
+ to know monitor if the program is on a session or the user needs to log in 
+
+*

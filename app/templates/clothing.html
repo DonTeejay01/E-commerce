@@ -1,0 +1,43 @@
+{% extends "layouts/sidebar.html" %}
+
+{% block contents %}
+    <!-- home page -->
+    {% load static %}
+
+    {% if message %}
+    <div class="row">
+        <div class="alert alert-success">{{message}}</div>
+    </div>
+    {% endif %}
+
+    <div class="head text-center mt-5">
+        <h4>
+            Clothing And Accessories
+        </h4>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-4 g-4 mt-2 mb-5  container-fluid">
+        {% for record in records %}
+        <div class="card">
+            <a href="/product_clothing/?id={{ record.product_id }}" class="text-decoration-none link-dark">
+                <img src="{{record.image_url}}" class="card-img-top" alt="..." style="size: 25px">
+                <div class="card-body">
+                    <h5 class="card-text">{{record.product_name}}</h5>
+                    <!-- <a href="/adminprofile/?id={{ record.product_id }}" class="btn btn-outline-warning ">Order</a> -->
+                </div>
+            </a>   
+        </div>
+        {% endfor %}    
+</div>
+
+
+
+
+
+
+
+
+
+
+
+{% endblock %}    

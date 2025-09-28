@@ -1,0 +1,94 @@
+{% extends "layouts/master.html" %}
+
+{% block contents %}
+    <!-- order page -->
+    {% load static %}
+
+    {% if message %}
+    <div class="row">
+        <div class="alert alert-success">{{message}}</div>
+    </div>
+    {% endif %}
+
+    <div class="row justify-content-center mt-5 ">
+        <div class="col-md-4 border p-5">
+            <div class="col  ">
+                <form action="../submitorder/" method="post" >
+                    {% csrf_token %}
+                    <h2 class="text-center">
+                       Verify your Order
+                    </h2>
+                    <div class="row ">
+                        <div class="col-md-12 d-none ">
+                            <input type="text" name="id" value="{{profile.product_id}}" class="form-control" required hidden >
+                        </div>
+                            <label for="" class="form-label text-center">Product Name </label>
+                            <input type="text" name="product_name" value="{{profile.product_name}}" class="form-control"hidden >
+                            <h6 class="card-text">{{profile.product_name}}</h6>
+                        </div>
+                        <div class="col-md-12">
+                            <label for="" class="form-label">Product price</label>
+                            <input type="number" name="price" value="{{profile.price}}" class="form-control" hidden>
+                            <h6 class="card-text">#{{profile.price}}</h6>
+                        </div>
+                       
+                         <img src="{{ profile.image_url }}" alt="product picture" width="200px" >
+
+                        <button type="submit" class="btn btn-outline-warning col-md-12 mt-4" > Complete Order</button>
+                    </div>
+                </form>
+            </div>
+        </div>         
+    </div>
+
+
+
+
+
+
+    <!-- <div class="row justify-content-center mt-5 ">
+        <div class="col-md-4 border p-5">
+            <div class="col form ">
+                <form action="../submitorder/" method="post" >
+                    {% csrf_token %}
+                    <h2 class="text-center">
+                       Verify your Order
+                    </h2>
+                    <div class="row">
+                        <div class="col-md-12 d-none ">
+                            <input type="text" name="id" value="{{profile.product_id}}" class="form-control" required hidden >
+                        </div>
+                            <label for="" class="form-label">Product Name </label>
+                            <input type="text" name="product_name" value="{{profile.product_name}}" class="form-control"hidden >
+                            <h6 class="card-text">{{profile.product_name}}</h6>
+                        </div>
+                        <div class="col-md-12">
+                            <label for="" class="form-label">Product price</label>
+                            <input type="number" name="price" value="{{profile.price}}" class="form-control" hidden>
+                            <h6 class="card-text">#{{profile.price}}</h6>
+                        </div>
+                       
+                         <img src="{{ profile.image_url }}" alt="product picture" width="200px" >
+
+                        <button type="submit" class="btn btn-outline-warning col-md-12 mt-4" > Complete Order</button>
+
+                    </div>
+                </form>    
+            </div>
+        </div>
+    </div>
+</div> -->
+<!-- </body> -->
+
+
+
+
+ <!-- <div class="col-md-12">
+                            <label for="" class="form-label">Product price</label>
+                            <input type="text" name="price"  class="form-control" >
+                            <h6 class="card-text">#{{profile.price}}</h6> 
+                        </div> -->
+
+
+{% endblock %}  
+
